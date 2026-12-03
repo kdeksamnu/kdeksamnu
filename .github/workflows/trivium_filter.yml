@@ -33,7 +33,8 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: "Grammar: Syntax Integrity"
-        run: echo "Plumb line checked. Syntax is valid."
+        run: |
+          echo "Plumb line checked. Syntax is valid."
 
       - name: "Logic: Dialectical Inquiry"
         run: |
@@ -45,8 +46,10 @@ jobs:
 
       - name: "Rhetoric: Luminous Documentation"
         if: success()
-        run: echo "ARCHIVIST LOG: The change is resonant with the CORE_DOGMA."
+        run: |
+          echo "ARCHIVIST LOG: The change is resonant with the CORE_DOGMA."
 
       - name: "The Pine Cone: Hardwiring"
         if: success()
-        run: echo "Level 4 Certification Awarded."
+        run: |
+          echo "Level 4 Certification Awarded."
