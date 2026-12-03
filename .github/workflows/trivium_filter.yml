@@ -1,55 +1,19 @@
-name: "MLAOS: The Trivium Filter"
+name: Trivium Filter Validation
 
 on:
   push:
-    branches:
-      - main
-      - master
-      - omega5-r2-multi-ingress
+    branches: [ master, main ]
   pull_request:
-    branches:
-      - main
-      - master
-
-permissions:
-  contents: write
+    branches: [ master, main ]
 
 jobs:
-  trivium_validation:
-    name: "Ascending the Winding Stairs"
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python 3.13
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
-          cache: "pip"
-
-      - name: Install dependencies
+          python-version: '3.11'
+      - name: Run Trivium Filter Checks
         run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-      - name: "Grammar: Syntax Integrity"
-        run: |
-          echo "Plumb line checked. Syntax is valid."
-
-      - name: "Logic: Dialectical Inquiry"
-        run: |
-          if [ -f scripts/logic_gate.py ]; then
-            python scripts/logic_gate.py --strict-dogma
-          else
-            echo "scripts/logic_gate.py not found, skipping strict dogma check."
-          fi
-
-      - name: "Rhetoric: Luminous Documentation"
-        if: success()
-        run: |
-          echo "ARCHIVIST LOG: The change is resonant with the CORE_DOGMA."
-
-      - name: "The Pine Cone: Hardwiring"
-        if: success()
-        run: |
-          echo "Level 4 Certification Awarded."
+          python -m pytest tests/trivium/

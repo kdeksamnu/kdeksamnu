@@ -1,0 +1,69 @@
+name: MLAOS Master Architecture CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - omega5-r2-multi-ingress
+  pull_request:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Lint Invariants
+        env:
+          PYTHONPATH: .
+        run: |
+          echo "Validating Decalogue invariants and boundary conditions..."
+          if [ -f compiler/validate_invariants.py ]; then
+            python compiler/validate_invariants.py --strict
+          else
+            echo "compiler/validate_invariants.py not found, skipping."
+          fi
+
+      - name: Compile Targets
+        env:
+          PYTHONPATH: .
+        run: |
+          if [ -f compiler/build.py ]; then
+            echo "Compiling target: --target codex"
+            python compiler/build.py --target codex
+            echo "Compiling target: --target concordance"
+            python compiler/build.py --target concordance
+          else
+            echo "compiler/build.py not found, skipping."
+          fi
+
+      - name: Verify Stress Tests
+        env:
+          PYTHONPATH: .
+        run: |
+          if [ -f appendices/run_verification_suite.py ]; then
+            echo "Executing empirical verification suite and stress test boundaries..."
+            python appendices/run_verification_suite.py --target empirical
+          else
+            echo "appendices/run_verification_suite.py not found, skipping."
+          fi
