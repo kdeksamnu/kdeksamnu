@@ -213,7 +213,6 @@ langsmith==0.6.2
 lazy-loader==0.5
 libmambapy @ file:///opt/miniconda3/conda-bld/mamba-split_1757622986409/work/libmambapy
 # Editable install with no version control (library==0.0.0)
--e /Users/kennethdallmier/MLAOS_TRAINING/sd-scripts
 librosa==0.11.0
 limits==5.8.0
 linkify-it-py==2.1.0
@@ -224,7 +223,6 @@ locust==2.43.3
 logger==1.4
 loguru==0.7.3
 # Editable install with no version control (magisterial-manifold==1.0.0)
--e /Users/kennethdallmier/magisterial-manifold
 Mako==1.4.3
 Markdown==3.10.2
 markdown-it-py @ file:///private/var/folders/k1/30mswbxs7r1g6zwn8y4fyt500000gp/T/abs_6av49xs_3l/croot/markdown-it-py_1756299201304/work
