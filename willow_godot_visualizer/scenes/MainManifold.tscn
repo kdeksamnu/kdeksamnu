@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/WillowLatticeVisualizer.gd" id="1_lattice"]
+[ext_resource type="Script" path="res://scripts/CathedralRuntimeBridge.gd" id="2_bridge"]
+[ext_resource type="Shader" path="res://shaders/HeartOculus.gdshader" id="3_oculus_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oculus"]
+render_priority = 0
+shader = ExtResource("3_oculus_shader")
+shader_parameter/u_albedo = Color(0.08, 0.08, 0.09, 1)
+shader_parameter/u_emission_color = Color(1, 0.84, 0.25, 1)
+shader_parameter/u_emission_multiplier = 1.5
+shader_parameter/u_strain_glow_gain = 1.0
+shader_parameter/u_active_epoch = 0
+shader_parameter/u_dphi_dt = 0.0
+shader_parameter/u_rupture_mask = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_substrate"]
+material = SubResource("ShaderMaterial_oculus")
+inner_radius = 3.8
+outer_radius = 4.25
+rings = 64
+ring_segments = 32
+
+[node name="MainManifold" type="Node3D"]
+script = ExtResource("1_lattice")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 6, 14)
+current = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="ManifoldSubstrateMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("TorusMesh_substrate")
+
+[node name="CathedralRuntimeBridge" type="Node3D" parent="."]
+script = ExtResource("2_bridge")
+ws_url = "ws://127.0.0.1:8765/ws/manifold"
+token_file_path = "/Users/kennethdallmier/mlaos_epoch_lex_i/.mcp_token"
+target_mesh_path = NodePath("../ManifoldSubstrateMesh")
