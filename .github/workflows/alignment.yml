@@ -1,24 +1,33 @@
 name: Manifold Alignment Ritual
+
 on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   align-metadata:
     runs-on: ubuntu-latest
     steps:
       - name: Align Repository Topics and Description
-        uses: actions/github-script@v6
+        uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.ALIGNMENT_TOKEN }}
+          github-token: ${{ secrets.ALIGNMENT_TOKEN || secrets.GITHUB_TOKEN }}
           script: |
-            const repos = ['mlaos-infra', 'lithic-summa', 'codex-wounded-king'];
+            const owner = context.repo.owner;
+            const repos = ['kdeksamnu', 'mlaos-infra', 'lithic-summa', 'codex-wounded-king'];
             for (const repoName of repos) {
-              await github.rest.repos.update({
-                owner: 'Unhero767',
-                repo: repoName,
-                homepage: 'https://github.com/Unhero767',
-                topics: ['mlaos', 'magisterium', 'sovereign-data']
-              });
+              try {
+                await github.rest.repos.replaceAllTopics({
+                  owner,
+                  repo: repoName,
+                  names: ['mlaos', 'magisterium', 'sovereign-data']
+                });
+                core.info(`Aligned topics for ${owner}/${repoName}`);
+              } catch (err) {
+                core.warning(`Skipped ${owner}/${repoName}: ${err.message}`);
+              }
             }
