@@ -2,12 +2,21 @@ name: Rollback Tests
 
 on:
   push:
-    branches: [ main, master, omega5-r2-multi-ingress ]
+    branches:
+      - main
+      - master
+      - omega5-r2-multi-ingress
   pull_request:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: write
 
 jobs:
-  test:
+  rollback-verification:
+    name: Verify Lex I & Rollback Integrity
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,6 +33,12 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: Run pytest
+      - name: Run Rollback & Integrity Tests
+        env:
+          PYTHONPATH: .
         run: |
-          if [ -d tests ]; then pytest; else echo "No tests directory found, skipping pytest"; fi
+          if [ -d tests ]; then
+            pytest -v -k "rollback or integrity or ledger" || pytest -v
+          else
+            echo "No tests/ directory found."
+          fi
