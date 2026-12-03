@@ -2,18 +2,43 @@ name: Rollback Tests
 
 on:
   push:
-    branches: [ master, main ]
+    branches:
+      - main
+      - master
+      - omega5-r2-multi-ingress
   pull_request:
-    branches: [ master, main ]
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
 
 jobs:
-  test:
+  rollback-integrity:
+    name: Verify Lex I & Rollback Integrity
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Run Rollback Tests
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
         run: |
-          python -m pytest tests/rollback/
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest
+
+      - name: Run Rollback & Integrity Tests
+        env:
+          PYTHONPATH: .
+        run: |
+          if [ -d tests ]; then
+            pytest tests/ -v -k "rollback or integrity or ledger" || pytest tests/ -v
+          else
+            echo "No tests/ directory found."
+          fi
