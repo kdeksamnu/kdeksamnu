@@ -4,13 +4,10 @@ on:
   push:
     branches:
       - main
-      - master
       - develop
-      - omega5-r2-multi-ingress
   pull_request:
     branches:
       - main
-      - master
 
 permissions:
   contents: read

@@ -6,8 +6,6 @@ on:
       - 'lex_logs/**'
     branches:
       - main
-      - master
-      - omega5-r2-multi-ingress
   workflow_dispatch:
 
 permissions:

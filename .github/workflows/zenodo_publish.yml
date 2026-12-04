@@ -2,7 +2,7 @@ name: Validate and Publish Codex
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
 
 jobs:
   validate:

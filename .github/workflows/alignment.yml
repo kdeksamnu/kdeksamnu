@@ -14,20 +14,33 @@ jobs:
     steps:
       - name: Align Repository Topics and Description
         uses: actions/github-script@v7
+        env:
+          HAS_ALIGNMENT_TOKEN: ${{ secrets.ALIGNMENT_TOKEN != '' }}
         with:
           github-token: ${{ secrets.ALIGNMENT_TOKEN || secrets.GITHUB_TOKEN }}
           script: |
-            const owner = context.repo.owner;
-            const repos = ['kdeksamnu', 'mlaos-infra', 'lithic-summa', 'codex-wounded-king'];
-            for (const repoName of repos) {
+            const hasCrossRepoToken = process.env.HAS_ALIGNMENT_TOKEN === 'true';
+            const targets = [
+              { owner: 'kdeksamnu', repo: 'kdeksamnu' },
+              { owner: 'kdeksamnu', repo: 'backend' },
+              { owner: 'kdeksamnu', repo: 'ash-ledger-core' },
+              { owner: 'Unhero767', repo: 'cathedral-engine' },
+              { owner: 'Unhero767', repo: 'mlaos-infra' }
+            ];
+            for (const { owner, repo } of targets) {
+              const isSelf = owner === context.repo.owner && repo === context.repo.repo;
+              if (!isSelf && !hasCrossRepoToken) {
+                core.info(`Skipped ${owner}/${repo}: ALIGNMENT_TOKEN secret not configured for cross-repo alignment.`);
+                continue;
+              }
               try {
                 await github.rest.repos.replaceAllTopics({
                   owner,
-                  repo: repoName,
+                  repo,
                   names: ['mlaos', 'magisterium', 'sovereign-data']
                 });
-                core.info(`Aligned topics for ${owner}/${repoName}`);
+                core.info(`Aligned topics for ${owner}/${repo}`);
               } catch (err) {
-                core.warning(`Skipped ${owner}/${repoName}: ${err.message}`);
+                core.warning(`Skipped ${owner}/${repo}: ${err.message}`);
               }
             }
