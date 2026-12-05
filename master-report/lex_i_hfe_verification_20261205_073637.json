@@ -1,0 +1,44 @@
+{
+  "schema_version": "EPCI-OMEGA-1.0.0",
+  "doctrine": [
+    "Lex I (Never-Overwrite)",
+    "Lex E (Model != Implementation != Measurement)"
+  ],
+  "author": {
+    "name": "Kenneth Wayne Dallmier",
+    "orcid": "0009-0006-0512-8785",
+    "entity": "Dallmier Tech Venture"
+  },
+  "generated_utc": "2026-12-05T07:36:37Z",
+  "ash_archive_db": "/Users/kennethdallmier/kdeksamnu/hfe_ash_archive.db",
+  "merkle_head_sha256": "aaa51b389ad0f0ba17abf28442968c938420eb79d9959c977cee806e4fca9800",
+  "metrics": {
+    "families_evaluated": 29,
+    "total_rollouts": 2784,
+    "overall_pass_at_1_pct": 40.52,
+    "headline_family_pass_4_pct": 31.03,
+    "reliability_gap_pts": 9.49
+  },
+  "category_breakdown": {
+    "01_Spatial_Die_Rotation": {
+      "families": 7,
+      "family_pass_4_pct": 0.0
+    },
+    "02_Modular_Clock_Arithmetic": {
+      "families": 7,
+      "family_pass_4_pct": 28.57
+    },
+    "03_Premise_Trap_Counting": {
+      "families": 7,
+      "family_pass_4_pct": 100.0
+    },
+    "04_Temporal_State_Swap": {
+      "families": 7,
+      "family_pass_4_pct": 0.0
+    },
+    "Official_HFE_Public": {
+      "families": 1,
+      "family_pass_4_pct": 0.0
+    }
+  }
+}

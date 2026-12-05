@@ -9,3 +9,9 @@ build/
 htmlcov/
 .env
 .env
+*.db
+*.db-wal
+*.db-shm
+*.dylib
+*.bak.*
+mlaos_lk9_vm
